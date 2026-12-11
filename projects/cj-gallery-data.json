@@ -23,5 +23,10 @@
     "src": "images/cj/7.jpg",
     "title": "CJ",
     "desc": "There is a lot to discover in this tiny alley, from the glowing shop windows to the stairways tucked between the buildings."
+  },
+  {
+    "src": "images/cj/toolhead_loop.gif",
+    "title": "CJ",
+    "desc": "How the toolhead was designed and printed."
   }
 ]
