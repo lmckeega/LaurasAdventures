@@ -24,7 +24,7 @@
         "type": "dropdown",
         "text": "Projects",
         "items": [
-            { "text": "CJ", "href": "/projects/cj.html" },
+            { "text": "CJ - Curiosity Junior", "href": "/projects/cj.html" },
             { "text": "Knockturn Alley Booknook", "href": "/projects/booknook.html" }
         ]
     },
