@@ -8,33 +8,56 @@
         "type": "dropdown",
         "text": "44CCT",
         "items": [
-            { "text": "Videos", "href": "/44cct_videos.html" }
+            {
+                "text": "Videos",
+                "href": "/44cct_videos.html"
+            }
         ]
     },
     {
         "type": "dropdown",
         "text": "Travels",
         "items": [
-            { "text": "Peru", "href": "/travels/peru.html" },
-            { "text": "New Zealand", "href": "/travels/newzealand.html" },
-            { "text": "Backpacking", "href": "/travels/backpacking.html" }
+            {
+                "text": "Peru",
+                "href": "/travels/peru.html"
+            },
+            {
+                "text": "New Zealand",
+                "href": "/travels/newzealand.html"
+            },
+            {
+                "text": "Backpacking",
+                "href": "/travels/backpacking.html"
+            }
         ]
     },
     {
         "type": "dropdown",
         "text": "Projects",
         "items": [
-            { "text": "CJ - Curiosity Junior", "href": "/projects/cj.html" },
-            { "text": "Knockturn Alley Booknook", "href": "/projects/booknook.html" }
+            {
+                "text": "CJ - Curiosity Junior",
+                "href": "/projects/cj.html"
+            },
+            {
+                "text": "Knockturn Alley Booknook",
+                "href": "/projects/booknook.html"
+            }
         ]
     },
     {
         "type": "dropdown",
         "text": "Photos",
         "items": [
-            { "text": "Bugs & animals", "href": "/bugs.html" },
-            { "text": "Jamie's Cakes", "href": "/cakes.html" },
-            { "text": "Knockturn Alley Booknook", "href": "/booknook.html" }
+            {
+                "text": "Bugs & animals",
+                "href": "/bugs.html"
+            },
+            {
+                "text": "Jamie's Cakes",
+                "href": "/cakes.html"
+            }
         ]
     },
     {
