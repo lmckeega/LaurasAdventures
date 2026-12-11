@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CJ Photo Gallery | Laura's Adventures</title>
+<meta name="description" content="Photographs of the CJ Curiosity Junior rover project.">
+<link rel="stylesheet" href="/navigation.css">
+<script src="/navigation.js" defer></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111924;color:#edf1f5;font-family:'Segoe UI',Arial,sans-serif;line-height:1.6}a{color:#a8d4ee}main{max-width:1120px;margin:auto;padding:135px 22px 70px}h1{font:normal clamp(2.4rem,5vw,4rem) Georgia,serif;margin:10px 0 18px}.intro{color:#bac9d6}.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}.tile{padding:0;border:1px solid #435062;border-radius:10px;background:#1a2635;color:white;text-align:left;cursor:zoom-in;overflow:hidden}.tile img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}.tile span{display:block;padding:10px 13px}.empty{padding:50px 20px;border:1px dashed #78889a;color:#c5d0dc;text-align:center;grid-column:1/-1;border-radius:10px}.viewer{display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.96);align-items:center;justify-content:center;flex-direction:column;padding:50px}.viewer.open{display:flex}.viewer img{max-width:95vw;max-height:80vh;object-fit:contain}.viewer p{text-align:center}.viewer button{position:absolute;background:#263549;color:white;border:0;border-radius:6px;padding:8px 15px;font-size:1.6rem;cursor:pointer}.close{right:16px;top:12px}.prev{left:8px;top:50%}.next{right:8px;top:50%}@media(max-width:750px){main{padding-top:95px}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.gallery{grid-template-columns:1fr}}
+</style>
+</head><body>
+<div id="global-navigation-hub"></div>
+<main><p><a href="/projects/cj.html">← Back to CJ project</a></p><h1>CJ Photo Gallery</h1>
+<p class="intro">A collection of photographs from building and enjoying CJ, my Sawppy-based Curiosity rover.</p>
+<div class="gallery" id="gallery"></div></main>
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Photo viewer"><button class="close" id="close" aria-label="Close viewer">×</button><button class="prev" id="prev" aria-label="Previous photo">‹</button><img id="largePhoto" alt=""><p id="caption"></p><button class="next" id="next" aria-label="Next photo">›</button></div>
+<script>
+// Put image files in /projects/images/cj/ then add entries below.
+// Example: {src:'/projects/images/cj/cj-library.jpg',caption:'CJ at the library'},
+const photos=[];
+const gallery=document.getElementById('gallery');
+const viewer=document.getElementById('viewer');
+let current=0;
+if(!photos.length){gallery.innerHTML='<p class="empty">Photos will be added here.</p>'}
+photos.forEach((photo,index)=>{const button=document.createElement('button');button.type='button';button.className='tile';const img=document.createElement('img');img.src=photo.src;img.alt=photo.caption||'CJ photograph';img.loading='lazy';const label=document.createElement('span');label.textContent=photo.caption||'';button.append(img,label);button.addEventListener('click',()=>show(index));gallery.append(button)});
+function show(index){if(!photos.length)return;current=(index+photos.length)%photos.length;document.getElementById('largePhoto').src=photos[current].src;document.getElementById('largePhoto').alt=photos[current].caption||'CJ photograph';document.getElementById('caption').textContent=photos[current].caption||'';viewer.classList.add('open');document.body.style.overflow='hidden'}
+function hide(){viewer.classList.remove('open');document.body.style.overflow=''}
+document.getElementById('close').onclick=hide;document.getElementById('prev').onclick=()=>show(current-1);document.getElementById('next').onclick=()=>show(current+1);viewer.addEventListener('click',e=>{if(e.target===viewer)hide()});document.addEventListener('keydown',e=>{if(!viewer.classList.contains('open'))return;if(e.key==='Escape')hide();if(e.key==='ArrowLeft')show(current-1);if(e.key==='ArrowRight')show(current+1)});
+</script></body></html>

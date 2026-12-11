@@ -22,6 +22,14 @@
     },
     {
         "type": "dropdown",
+        "text": "Projects",
+        "items": [
+            { "text": "CJ", "href": "/projects/cj.html" },
+            { "text": "Knockturn Alley Booknook", "href": "/projects/booknook.html" }
+        ]
+    },
+    {
+        "type": "dropdown",
         "text": "Photos",
         "items": [
             { "text": "Bugs & animals", "href": "/bugs.html" },
