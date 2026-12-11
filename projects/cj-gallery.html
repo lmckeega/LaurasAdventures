@@ -68,45 +68,56 @@
   </div>
 
   <script>
-    // Add photos here after copying them to /projects/images/cj/.
-    // Example:
-    // { src: '/projects/images/cj/cj-library.jpg',
-    //   title: 'CJ at the Library',
-    //   desc: 'CJ visiting the library.' }
-    const photos = [];
-
+    // Photo titles, descriptions and paths belong in cj-gallery-data.json.
     document.addEventListener('DOMContentLoaded', function () {
       const gallery = document.getElementById('gallery');
 
-      // Connect the photos to the site's shared lightbox.
-      setLightboxImages(photos);
-
-      if (!photos.length) {
-        const message = document.createElement('p');
-        message.className = 'empty';
-        message.textContent = 'Photos will be added here.';
-        gallery.appendChild(message);
-        return;
+      function showMessage(message) {
+        const note = document.createElement('p');
+        note.className = 'empty';
+        note.setAttribute('role', 'status');
+        note.textContent = message;
+        gallery.appendChild(note);
       }
 
-      photos.forEach((photo, index) => {
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.className = 'tile';
-        button.setAttribute('aria-label', 'Enlarge ' + (photo.title || 'CJ photograph'));
+      fetch('cj-gallery-data.json')
+        .then(response => {
+          if (!response.ok) throw new Error('HTTP ' + response.status);
+          return response.json();
+        })
+        .then(data => {
+          if (!Array.isArray(data)) throw new Error('Gallery data must be an array');
+          // Same {src, title, desc} format used by Book Nook.
+          const photos = data.filter(p => p && typeof p.src === 'string' && p.src.trim());
+          setLightboxImages(photos);
 
-        const img = document.createElement('img');
-        img.src = photo.src;
-        img.alt = photo.title || 'CJ photograph';
-        img.loading = 'lazy';
+          if (!photos.length) {
+            showMessage('Photos will be added here.');
+            return;
+          }
 
-        const label = document.createElement('span');
-        label.textContent = photo.title || '';
+          photos.forEach((photo, index) => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'tile';
+            button.setAttribute('aria-label', 'Enlarge ' + (photo.title || 'CJ photograph'));
 
-        button.append(img, label);
-        button.addEventListener('click', () => openLightbox(index));
-        gallery.appendChild(button);
-      });
+            const img = document.createElement('img');
+            img.src = photo.src;
+            img.alt = photo.title || 'CJ photograph';
+            img.loading = 'lazy';
+
+            const label = document.createElement('span');
+            label.textContent = photo.title || '';
+            button.append(img, label);
+            button.addEventListener('click', () => openLightbox(index));
+            gallery.appendChild(button);
+          });
+        })
+        .catch(error => {
+          console.error('CJ photo gallery:', error);
+          showMessage('Could not load CJ photographs. Check cj-gallery-data.json and the image paths.');
+        });
     });
   </script>
 </body>
